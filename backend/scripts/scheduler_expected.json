@@ -1,0 +1,99 @@
+{
+  "note": "见上文 §1.4 说明。改调度必须同步本块。",
+  "allow_extra": [
+    "acme.sh"
+  ],
+  "root_crontab": [
+    {
+      "key": "monitor_alerts",
+      "schedule": "* * * * *",
+      "match": "monitor_alerts.py",
+      "why": "持仓价格告警（每分钟）"
+    },
+    {
+      "key": "portfolio_report",
+      "schedule": "0 17 * * 1-5",
+      "match": "portfolio_report.py",
+      "why": "收盘持仓评估推送"
+    },
+    {
+      "key": "auto_backup",
+      "schedule": "0 3 * * *",
+      "match": "/root/auto_backup.sh",
+      "why": "每日备份 KEEP=7"
+    },
+    {
+      "key": "arena_daily",
+      "schedule": "30 20 * * 1-5",
+      "match": "daily_run.py",
+      "why": "模拟盘结算/净值/决策/导出"
+    },
+    {
+      "key": "arena_backup",
+      "schedule": "10 21 * * 1-5",
+      "match": "arena/tools/backup_db.py",
+      "why": "arena.db 备份"
+    },
+    {
+      "key": "shadow_overlay",
+      "schedule": "40 20 * * 1-5",
+      "match": "scripts/shadow_overlay.py",
+      "why": "审股仓位 overlay 影子（预注册 overlay-b50-v1，只读记账）"
+    },
+    {
+      "key": "oos_eval",
+      "schedule": "0 4 * * 1-5",
+      "match": "scripts/oos_eval.py",
+      "why": "预注册裁决评估"
+    },
+    {
+      "key": "restart_postcheck",
+      "schedule": "35 3 * * *",
+      "match": "scripts/restart_postcheck.py",
+      "why": "重启后探活"
+    },
+    {
+      "key": "manifest_check",
+      "schedule": "30 4 * * *",
+      "match": "scripts/manifest_check.py",
+      "why": "调度对账（本表自查）"
+    }
+  ],
+  "baota": [
+    {
+      "key": "restart",
+      "hash": "cf37edd3",
+      "db_id": 2404,
+      "name": "stock-analyzer 低峰自动重启",
+      "schedule": "30 3"
+    },
+    {
+      "key": "learning_monitor",
+      "hash": "66f088ca",
+      "db_id": 2411,
+      "name": "stock-analyzer 学习健康监测",
+      "schedule": "40 3"
+    },
+    {
+      "key": "probe_drift",
+      "hash": "08a86f0a",
+      "db_id": 2749,
+      "name": "_la_probe",
+      "schedule": "0 0"
+    },
+    {
+      "key": "probe_arena",
+      "hash": "989d98a4",
+      "db_id": 2756,
+      "name": "_la_probe",
+      "schedule": "0 0"
+    },
+    {
+      "key": "probe_lab",
+      "hash": "e60790af",
+      "db_id": 2766,
+      "name": "_la_probe",
+      "schedule": "0 0"
+    }
+  ]
+}

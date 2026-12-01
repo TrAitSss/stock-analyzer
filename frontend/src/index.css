@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  DIRECTION CONTRACT — 盘面 / A股智能分析
+  THESIS: 财经报刊与交易终端的合流。家人用工具，但视觉不应让"工具感"压制判断的庄重。
+          暖纸白底 + 深墨黑字 + 一抹深茶绿，A股红涨绿跌的语义保留为深朱红/深茶绿。
+  OWN-WORLD: Noto Serif SC 标题 + Noto Sans SC 正文 + JetBrains Mono 数字。
+             hairline rule 分隔，无 box-shadow 装饰；数据用 mono 对齐。
+  STORY: 访客打开首页即见当日盘面快照与自选股清单；每个数字都有出处，每个判断都有依据。
+  FIRST VIEWPORT: 顶部报头（刊名+日期+盘面快照），下方导航，主体是当前模式的报刊式版面。
+  FORM: 财经报刊式 Operate 仪表盘。seed: paper-ink-tea-financial-broadsheet.
+  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+*/
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #f5f1e8;
+  color: #1a1814;
+  font-family: '"Noto Sans SC"', system-ui, sans-serif;
+  font-feature-settings: "tnum" 1, "kern" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 数字一律用等宽 */
+.num, .font-mono, td, th, .metric-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 输入框统一样式 - 暖纸感 */
+input, select, textarea {
+  background: #fbf7ec;
+  border: 1px solid #d8d1c0;
+  color: #1a1814;
+  padding: 0.5rem 0.75rem;
+  border-radius: 2px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #0e5e54;
+}
+input[type="date"] {
+  font-family: '"JetBrains Mono"', monospace;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f5f1e8; }
+::-webkit-scrollbar-thumb { background: #d8d1c0; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #8a8378; }
+
+/* 报刊式标题：左对齐，大字，紧凑行距 */
+.headline {
+  font-family: '"Noto Serif SC"', Georgia, serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+/* hairline 分隔线 */
+.rule {
+  border-color: #d8d1c0;
+}
+
+/* 信号色：A股红涨绿跌 */
+.sig-up { color: #b8341f; }
+.sig-down { color: #0e5e54; }
+.sig-flat { color: #a07a3a; }
+
+/* 信号底色（用于大卡） */
+.bg-sig-up { background: #b8341f; color: #f5f1e8; }
+.bg-sig-down { background: #0e5e54; color: #f5f1e8; }
+.bg-sig-flat { background: #a07a3a; color: #f5f1e8; }
+
+/* 链接/按钮 */
+.btn-primary {
+  background: #1a1814;
+  color: #f5f1e8;
+  padding: 0.625rem 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: 2px;
+  transition: background 0.15s ease;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary:hover { background: #0e5e54; }
+.btn-primary:disabled { background: #8a8378; cursor: not-allowed; }
+
+.btn-ghost {
+  background: transparent;
+  color: #4a4640;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d8d1c0;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn-ghost:hover { border-color: #0e5e54; color: #0e5e54; }
+
+/* 卡片：纸面色，hairline 边框，无 box-shadow */
+.panel {
+  background: #fbf7ec;
+  border: 1px solid #d8d1c0;
+  border-radius: 2px;
+}
+
+/* 微妙入场动效 - 单一 authored moment */
+@keyframes ink-rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ink-rise { animation: ink-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-rise { animation: none; }
+  * { transition: none !important; }
+}
