@@ -52,3 +52,8 @@ backend/monitor_alerts.py
 deep_audit.py
 bf_gap_once.py
 broker_sync/build_exe.py
+
+# 公开版：含服务器地址的部署脚本不发布
+deploy.py
+deploy_frontend.py
+broker_sync/sync.py
